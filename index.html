@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AWS SAA 単語帳（フル版）</title>
+<style>
+  :root{
+    --bg:#fafafa; --card:#fff; --muted:#6b7280; --accent:#0b69ff;
+    --ok:#16a34a; --danger:#dc3545; --table-head:#f3f4f6;
+  }
+  body{font-family:system-ui,-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); margin:0; padding:24px; color:#111;}
+  .container{max-width:1200px; margin:0 auto;}
+  header{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px;}
+  header h2{margin:0;font-size:20px;color:#0f172a;}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .controls input[type="text"]{padding:8px 10px;border-radius:8px;border:1px solid #d1d5db;width:320px;}
+  .controls select{padding:8px 10px;border-radius:8px;border:1px solid #d1d5db;}
+  .btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,0.04);}
+  .btn-primary{background:var(--accent);color:white;}
+  .btn-secondary{background:#374151;color:white;}
+  .top-note{color:var(--muted);font-size:13px;margin-bottom:8px;}
+  .layout{display:flex;gap:20px;}
+  main{flex:1;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(12,14,20,0.04);}
+  table{width:100%;border-collapse:collapse;background:transparent;}
+  thead th{position:sticky;top:0;background:var(--table-head);padding:10px;text-align:left;border-bottom:1px solid #e6e6e6;}
+  tbody{max-height:60vh;overflow:auto;display:block;width:100%;}
+  thead, tbody tr{display:table;width:100%;table-layout:fixed;}
+  th, td{padding:10px;border-bottom:1px solid #eee;vertical-align:middle;}
+  tbody td{background:white;}
+  td:first-child{width:80px;}
+  td:nth-child(2){width:180px;font-weight:600;}
+  td:nth-child(3){width:auto;color:#374151;}
+  td:nth-child(4){width:140px;color:var(--muted);}
+  .row-hidden{display:none !important;}
+  .checked-row{background:#ecfdf5;}
+  #reviewScreen{display:none;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(12,14,20,0.04);}
+  
+  /* Service name link */
+  .service-link{color:var(--accent);text-decoration:none;cursor:pointer;}
+  .service-link:hover{text-decoration:underline;}
+
+  /* small */
+  @media(max-width:900px){
+    .controls input[type="text"]{width:180px;}
+    td:nth-child(2){width:130px;}
+    td:nth-child(4){display:none;}
+  }
+  .small-muted{font-size:13px;color:var(--muted);}
+  .restore-btn{padding:6px 10px;border-radius:8px;border:0;background:var(--ok);color:white;cursor:pointer;}
+  
+  .loading{color:var(--muted);padding:20px;text-align:center;}
+</style>
+</head>
+<body>
+    <h1>AWSサービス暗記</h1>
+<div class="container">
+  <header>
+    <div>
+      <h2>覚えた単語はチェック</h2>
+      <div class="top-note">チェックをつけると単語が非表示になります。暗記済みは後で編集可能。</div>
+    </div>
+    <div class="controls" style="margin-left:auto;">
+      <button id="editBtn" class="btn btn-secondary">暗記済み単語を編集</button>
+      <input type="text" id="searchInput" placeholder="単語や解説を検索">
+      <label for="categoryFilter" class="small-muted">カテゴリ:</label>
+      <select id="categoryFilter">
+        <option value="">全て</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="mainScreen">
+      <table id="wordTable" aria-describedby="aws-words">
+        <thead>
+          <tr><th> </th><th>サービス</th><th>解説</th><th>カテゴリ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" class="loading">データを読み込んでいます...</td></tr>
+        </tbody>
+      </table>
+    </main>
+
+    <section id="reviewScreen" aria-hidden="true">
+      <h3 style="margin-top:0">暗記済み単語一覧</h3>
+      <div style="margin-bottom:10px;">
+        <button id="backBtn" class="btn btn-secondary">単語帳に戻る</button>
+        <button id="restoreAllBtn" class="btn btn-primary">すべて再表示</button>
+      </div>
+      <table id="reviewTable">
+        <thead><tr><th>サービス</th><th>解説</th><th>カテゴリ</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+<script src="aws_word.js"></script>
+</body>

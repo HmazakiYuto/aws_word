@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AWS SAA 単語帳（フル版）</title>
+<style>
+  :root{
+    --bg:#fafafa; --card:#fff; --muted:#6b7280; --accent:#0b69ff;
+    --ok:#16a34a; --danger:#dc3545; --table-head:#f3f4f6;
+  }
+  body{font-family:system-ui,-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); margin:0; padding:24px; color:#111;}
+  .container{max-width:1200px; margin:0 auto;}
+  header{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px;}
+  header h2{margin:0;font-size:20px;color:#0f172a;}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .controls input[type="text"]{padding:8px 10px;border-radius:8px;border:1px solid #d1d5db;width:320px;}
+  .controls select{padding:8px 10px;border-radius:8px;border:1px solid #d1d5db;}
+  .btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,0.04);}
+  .btn-primary{background:var(--accent);color:white;}
+  .btn-secondary{background:#374151;color:white;}
+  .top-note{color:var(--muted);font-size:13px;margin-bottom:8px;}
+  .layout{display:flex;gap:20px;}
+  main{flex:1;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(12,14,20,0.04);}
+  table{width:100%;border-collapse:collapse;background:transparent;}
+  thead th{position:sticky;top:0;background:var(--table-head);padding:10px;text-align:left;border-bottom:1px solid #e6e6e6;}
+  tbody{max-height:60vh;overflow:auto;display:block;width:100%;}
+  thead, tbody tr{display:table;width:100%;table-layout:fixed;}
+  th, td{padding:10px;border-bottom:1px solid #eee;vertical-align:middle;}
+  tbody td{background:white;}
+  td:first-child{width:80px;}
+  td:nth-child(2){width:180px;font-weight:600;}
+  td:nth-child(3){width:auto;color:#374151;}
+  td:nth-child(4){width:140px;color:var(--muted);}
+  .row-hidden{display:none !important;}
+  .checked-row{background:#ecfdf5;}
+  #reviewScreen{display:none;background:var(--card);border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(12,14,20,0.04);}
+  
+  /* Service name link */
+  .service-link{color:var(--accent);text-decoration:none;cursor:pointer;}
+  .service-link:hover{text-decoration:underline;}
+
+  /* small */
+  @media(max-width:900px){
+    .controls input[type="text"]{width:180px;}
+    td:nth-child(2){width:130px;}
+    td:nth-child(4){display:none;}
+  }
+  .small-muted{font-size:13px;color:var(--muted);}
+  .restore-btn{padding:6px 10px;border-radius:8px;border:0;background:var(--ok);color:white;cursor:pointer;}
+</style>
+</head>
+<body>
+    <h1>AWSサービス暗記</h1>
+<div class="container">
+  <header>
+    <div>
+      <h2>覚えた単語はチェック</h2>
+      <div class="top-note">チェックをつけると単語が非表示になります。暗記済みは後で編集可能。</div>
+    </div>
+    <div class="controls" style="margin-left:auto;">
+      <button id="editBtn" class="btn btn-secondary">暗記済み単語を編集</button>
+      <input type="text" id="searchInput" placeholder="単語や解説を検索">
+      <label for="categoryFilter" class="small-muted">カテゴリ:</label>
+      <select id="categoryFilter">
+        <option value="">全て</option>
+        <option>Compute</option><option>Storage</option><option>Database</option><option>Networking</option>
+        <option>Security</option><option>Analytics</option><option>Machine Learning</option><option>Developer Tools</option>
+        <option>Integration</option><option>Management & Governance</option><option>Monitoring & Logging</option>
+        <option>Migration & Transfer</option><option>Media</option><option>IoT</option><option>Front-end Web & Mobile</option>
+        <option>Customer Engagement</option><option>Business Applications</option><option>Game Tech</option><option>Robotics</option>
+        <option>Satellite</option><option>Quantum</option><option>Blockchain</option><option>Edge</option>
+        <option>Cost Management</option><option>Containers</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="mainScreen">
+      <table id="wordTable" aria-describedby="aws-words">
+        <thead>
+          <tr><th> </th><th>サービス</th><th>解説</th><th>カテゴリ</th></tr>
+        </thead>
+        <tbody>
+          <!-- Compute -->
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/ec2/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">EC2</a></td><td>仮想サーバ（Elastic Compute Cloud）</td><td>Compute</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/autoscaling/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">EC2 Auto Scaling</a></td><td>インスタンスの自動増減</td><td>Compute</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/elasticbeanstalk/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Elastic Beanstalk</a></td><td>PaaS的にアプリを簡単デプロイ</td><td>Compute</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/lambda/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Lambda</a></td><td>サーバレスで関数実行</td><td>Compute</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Fargate</a></td><td>サーバ管理不要のコンテナ実行</td><td>Containers</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/AmazonECS/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">ECS</a></td><td>コンテナオーケストレーション（AWS独自）</td><td>Containers</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/eks/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">EKS</a></td><td>Kubernetesマネージドサービス</td><td>Containers</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/lightsail/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Lightsail</a></td><td>初心者向けVPS的サービス</td><td>Compute</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/batch/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Batch</a></td><td>バッチ処理の実行基盤</td><td>Compute</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/apprunner/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">App Runner</a></td><td>コンテナ／ソースから簡単にWebサービスを走らせる</td><td>Compute</td></tr>
+
+          <!-- Storage -->
+          <tr data-category="Storage" data-url="https://docs.aws.amazon.com/s3/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">S3</a></td><td>オブジェクトストレージ</td><td>Storage</td></tr>
+          <tr data-category="Storage" data-url="https://docs.aws.amazon.com/ebs/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">EBS</a></td><td>EC2のブロックストレージ（ボリューム）</td><td>Storage</td></tr>
+          <tr data-category="Storage" data-url="https://docs.aws.amazon.com/efs/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">EFS</a></td><td>ファイル共有ストレージ（NFS）</td><td>Storage</td></tr>
+          <tr data-category="Storage" data-url="https://docs.aws.amazon.com/fsx/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">FSx</a></td><td>Windows/ Lustre向けマネージドファイルシステム</td><td>Storage</td></tr>
+          <tr data-category="Storage" data-url="https://docs.aws.amazon.com/glacier/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Glacier</a></td><td>低コスト長期アーカイブ</td><td>Storage</td></tr>
+          <tr data-category="Storage" data-url="https://docs.aws.amazon.com/storagegateway/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Storage Gateway</a></td><td>オンプレとAWSストレージの橋渡し</td><td>Storage</td></tr>
+
+          <!-- Database -->
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/rds/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">RDS</a></td><td>マネージドリレーショナルDB（MySQL等）</td><td>Database</td></tr>
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/rds/latest/AuroraUserGuide/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Aurora</a></td><td>AWS独自の高性能RDB（MySQL/Postgres互換）</td><td>Database</td></tr>
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/dynamodb/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">DynamoDB</a></td><td>フルマネージドNoSQLデータベース</td><td>Database</td></tr>
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/elasticache/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">ElastiCache</a></td><td>Redis/Memcachedのマネージドキャッシュ</td><td>Database</td></tr>
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/redshift/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Redshift</a></td><td>データウェアハウス</td><td>Analytics</td></tr>
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/neptune/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Neptune</a></td><td>グラフデータベース</td><td>Database</td></tr>
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/documentdb/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">DocumentDB</a></td><td>Mongo互換のドキュメントDB（マネージド）</td><td>Database</td></tr>
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/qldb/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">QLDB</a></td><td>元帳（イミュータブルレコード）向けデータベース</td><td>Database</td></tr>
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/timestream/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Timestream</a></td><td>時系列データベース</td><td>Database</td></tr>
+
+          <!-- Networking -->
+          <tr data-category="Networking" data-url="https://docs.aws.amazon.com/vpc/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">VPC</a></td><td>仮想ネットワーク</td><td>Networking</td></tr>
+          <tr data-category="Networking" data-url="https://docs.aws.amazon.com/route53/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Route 53</a></td><td>DNSとドメイン管理</td><td>Networking</td></tr>
+          <tr data-category="Networking" data-url="https://docs.aws.amazon.com/cloudfront/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CloudFront</a></td><td>CDN（コンテンツ配信）</td><td>Media</td></tr>
+          <tr data-category="Networking" data-url="https://docs.aws.amazon.com/apigateway/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">API Gateway</a></td><td>API公開／管理サービス</td><td>Integration</td></tr>
+          <tr data-category="Networking" data-url="https://docs.aws.amazon.com/directconnect/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Direct Connect</a></td><td>専用回線でAWSへ接続</td><td>Networking</td></tr>
+          <tr data-category="Networking" data-url="https://docs.aws.amazon.com/vpc/latest/tgw/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Transit Gateway</a></td><td>複数VPCの中継ハブ</td><td>Networking</td></tr>
+          <tr data-category="Networking" data-url="https://docs.aws.amazon.com/vpc/latest/privatelink/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">PrivateLink</a></td><td>VPC間で安全にサービス接続</td><td>Networking</td></tr>
+          <tr data-category="Networking" data-url="https://docs.aws.amazon.com/global-accelerator/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Global Accelerator</a></td><td>グローバルなトラフィック最適化</td><td>Networking</td></tr>
+
+          <!-- Security -->
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/iam/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">IAM</a></td><td>認証・認可（ユーザー／ロール管理）</td><td>Security</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/kms/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">KMS</a></td><td>鍵管理サービス（暗号化）</td><td>Security</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/cognito/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Cognito</a></td><td>アプリ向けのユーザー認証管理</td><td>Security</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/secretsmanager/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Secrets Manager</a></td><td>機密情報（パスワード等）管理</td><td>Security</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/guardduty/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">GuardDuty</a></td><td>脅威検出サービス</td><td>Security</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/inspector/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Inspector</a></td><td>脆弱性診断</td><td>Security</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/macie/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Macie</a></td><td>機密データ検出（S3）</td><td>Security</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/waf/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">WAF</a></td><td>Webアプリケーションファイアウォール</td><td>Security</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/shield/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Shield</a></td><td>DDoS防御</td><td>Security</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/securityhub/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Security Hub</a></td><td>セキュリティダッシュボード</td><td>Security</td></tr>
+
+          <!-- Developer Tools -->
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/codecommit/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CodeCommit</a></td><td>Gitベースのソース管理</td><td>Developer Tools</td></tr>
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/codebuild/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CodeBuild</a></td><td>ビルドサービス</td><td>Developer Tools</td></tr>
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/codedeploy/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CodeDeploy</a></td><td>デプロイ自動化</td><td>Developer Tools</td></tr>
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/codepipeline/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CodePipeline</a></td><td>CI/CDのワークフロー</td><td>Developer Tools</td></tr>
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/cloud9/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Cloud9</a></td><td>ブラウザIDE</td><td>Developer Tools</td></tr>
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/cloudformation/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CloudFormation</a></td><td>インフラをコードで定義</td><td>Management & Governance</td></tr>
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/cdk/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CDK</a></td><td>高レベル言語でCloudFormation記述</td><td>Developer Tools</td></tr>
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/xray/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">X-Ray</a></td><td>分散トレーシング</td><td>Developer Tools</td></tr>
+
+          <!-- AI/ML -->
+          <tr data-category="Machine Learning" data-url="https://docs.aws.amazon.com/sagemaker/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">SageMaker</a></td><td>機械学習モデル構築・運用</td><td>Machine Learning</td></tr>
+          <tr data-category="Machine Learning" data-url="https://docs.aws.amazon.com/comprehend/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Comprehend</a></td><td>自然言語処理（NLP）サービス</td><td>Machine Learning</td></tr>
+          <tr data-category="Machine Learning" data-url="https://docs.aws.amazon.com/rekognition/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Rekognition</a></td><td>画像／動画分析</td><td>Machine Learning</td></tr>
+          <tr data-category="Machine Learning" data-url="https://docs.aws.amazon.com/transcribe/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Transcribe</a></td><td>音声→文字起こし</td><td>Machine Learning</td></tr>
+          <tr data-category="Machine Learning" data-url="https://docs.aws.amazon.com/translate/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Translate</a></td><td>機械翻訳</td><td>Machine Learning</td></tr>
+          <tr data-category="AI & ML" data-url="https://docs.aws.amazon.com/bedrock/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Bedrock</a></td><td>生成AIプラットフォーム</td><td>AI & ML</td></tr>
+          <tr data-category="Machine Learning" data-url="https://docs.aws.amazon.com/personalize/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Personalize</a></td><td>レコメンドサービス</td><td>Machine Learning</td></tr>
+          <tr data-category="Machine Learning" data-url="https://docs.aws.amazon.com/forecast/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Forecast</a></td><td>時系列予測サービス</td><td>Machine Learning</td></tr>
+          <tr data-category="Machine Learning" data-url="https://docs.aws.amazon.com/kendra/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Kendra</a></td><td>企業検索（セマンティック検索）</td><td>Machine Learning</td></tr>
+
+          <!-- Analytics -->
+          <tr data-category="Analytics" data-url="https://docs.aws.amazon.com/athena/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Athena</a></td><td>S3上のデータをSQLで分析</td><td>Analytics</td></tr>
+          <tr data-category="Analytics" data-url="https://docs.aws.amazon.com/glue/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Glue</a></td><td>ETL／データカタログ</td><td>Analytics</td></tr>
+          <tr data-category="Analytics" data-url="https://docs.aws.amazon.com/kinesis/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Kinesis</a></td><td>ストリーム処理</td><td>Analytics</td></tr>
+          <tr data-category="Analytics" data-url="https://docs.aws.amazon.com/emr/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">EMR</a></td><td>Apache Hadoop/Spark等のマネージド</td><td>Analytics</td></tr>
+          <tr data-category="Analytics" data-url="https://docs.aws.amazon.com/quicksight/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">QuickSight</a></td><td>BI（可視化ダッシュボード）</td><td>Analytics</td></tr>
+          <tr data-category="Analytics" data-url="https://docs.aws.amazon.com/opensearch-service/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">OpenSearch</a></td><td>検索・ログ分析エンジン（旧Elasticsearch）</td><td>Analytics</td></tr>
+
+          <!-- Integration -->
+          <tr data-category="Integration" data-url="https://docs.aws.amazon.com/sqs/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">SQS</a></td><td>メッセージキュー</td><td>Integration</td></tr>
+          <tr data-category="Integration" data-url="https://docs.aws.amazon.com/sns/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">SNS</a></td><td>通知（Pub/Sub）</td><td>Integration</td></tr>
+          <tr data-category="Integration" data-url="https://docs.aws.amazon.com/eventbridge/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">EventBridge</a></td><td>イベントバス／ルーティング</td><td>Integration</td></tr>
+          <tr data-category="Integration" data-url="https://docs.aws.amazon.com/step-functions/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Step Functions</a></td><td>ワークフローオーケストレーション</td><td>Integration</td></tr>
+          <tr data-category="Integration" data-url="https://docs.aws.amazon.com/appsync/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">AppSync</a></td><td>GraphQLバックエンド管理</td><td>Integration</td></tr>
+          <tr data-category="Integration" data-url="https://docs.aws.amazon.com/amazon-mq/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">MQ</a></td><td>マネージドメッセージブローカー（ActiveMQ等）</td><td>Integration</td></tr>
+
+          <!-- Management & Governance -->
+          <tr data-category="Management & Governance" data-url="https://docs.aws.amazon.com/cloudformation/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CloudFormation</a></td><td>インフラをコードで管理</td><td>Management & Governance</td></tr>
+          <tr data-category="Management & Governance" data-url="https://docs.aws.amazon.com/organizations/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Organizations</a></td><td>複数アカウント管理</td><td>Management & Governance</td></tr>
+          <tr data-category="Management & Governance" data-url="https://docs.aws.amazon.com/systems-manager/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Systems Manager</a></td><td>運用管理ツール（Run Command等）</td><td>Management & Governance</td></tr>
+          <tr data-category="Management & Governance" data-url="https://docs.aws.amazon.com/config/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Config</a></td><td>設定の変更履歴・コンプライアンスチェック</td><td>Management & Governance</td></tr>
+          <tr data-category="Management & Governance" data-url="https://docs.aws.amazon.com/controltower/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Control Tower</a></td><td>マルチアカウントガバナンスのテンプレート</td><td>Management & Governance</td></tr>
+          <tr data-category="Management & Governance" data-url="https://docs.aws.amazon.com/servicecatalog/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Service Catalog</a></td><td>標準化されたテンプレート配布</td><td>Management & Governance</td></tr>
+
+          <!-- Monitoring & Logging -->
+          <tr data-category="Monitoring & Logging" data-url="https://docs.aws.amazon.com/cloudwatch/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CloudWatch</a></td><td>メトリクス・ログ・アラーム</td><td>Monitoring & Logging</td></tr>
+          <tr data-category="Monitoring & Logging" data-url="https://docs.aws.amazon.com/cloudtrail/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">CloudTrail</a></td><td>APIコールの監査ログ</td><td>Monitoring & Logging</td></tr>
+          <tr data-category="Monitoring & Logging" data-url="https://docs.aws.amazon.com/xray/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">X-Ray</a></td><td>分散トレース（前出：開発ツールにも）</td><td>Monitoring & Logging</td></tr>
+
+          <!-- Migration & Transfer -->
+          <tr data-category="Migration & Transfer" data-url="https://docs.aws.amazon.com/dms/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">DMS</a></td><td>データベース移行サービス</td><td>Migration & Transfer</td></tr>
+          <tr data-category="Migration & Transfer" data-url="https://docs.aws.amazon.com/datasync/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">DataSync</a></td><td>高速データ転送</td><td>Migration & Transfer</td></tr>
+          <tr data-category="Migration & Transfer" data-url="https://docs.aws.amazon.com/snowball/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Snowball</a></td><td>大量データの物理転送</td><td>Migration & Transfer</td></tr>
+          <tr data-category="Migration & Transfer" data-url="https://docs.aws.amazon.com/mgn/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Application Migration Service (MGN)</a></td><td>サーバー再配置（リフト＆シフト）</td><td>Migration & Transfer</td></tr>
+
+          <!-- Media -->
+          <tr data-category="Media" data-url="https://docs.aws.amazon.com/mediaconvert/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Elemental MediaConvert</a></td><td>動画トランスコード</td><td>Media</td></tr>
+          <tr data-category="Media" data-url="https://docs.aws.amazon.com/medialive/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">MediaLive</a></td><td>ライブ動画処理</td><td>Media</td></tr>
+          <tr data-category="Media" data-url="https://docs.aws.amazon.com/ivs/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">IVS</a></td><td>低遅延ライブストリーミング</td><td>Media</td></tr>
+
+          <!-- IoT -->
+          <tr data-category="IoT" data-url="https://docs.aws.amazon.com/iot-core/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">AWS IoT Core</a></td><td>IoTデバイス接続管理</td><td>IoT</td></tr>
+          <tr data-category="IoT" data-url="https://docs.aws.amazon.com/greengrass/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Greengrass</a></td><td>エッジでのLambda実行等</td><td>IoT</td></tr>
+
+          <!-- Front-end Web & Mobile -->
+          <tr data-category="Front-end Web & Mobile" data-url="https://docs.aws.amazon.com/amplify/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Amplify</a></td><td>フロント／モバイルの開発支援</td><td>Front-end Web & Mobile</td></tr>
+          <tr data-category="Front-end Web & Mobile" data-url="https://docs.aws.amazon.com/appsync/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">AppSync</a></td><td>GraphQLサーバ管理（重複可）</td><td>Front-end Web & Mobile</td></tr>
+
+          <!-- Customer Engagement / Business Apps -->
+          <tr data-category="Customer Engagement" data-url="https://docs.aws.amazon.com/connect/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Connect</a></td><td>クラウドコンタクトセンター</td><td>Customer Engagement</td></tr>
+          <tr data-category="Business Applications" data-url="https://docs.aws.amazon.com/workspaces/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">WorkSpaces</a></td><td>仮想デスクトップ</td><td>Business Applications</td></tr>
+          <tr data-category="Business Applications" data-url="https://docs.aws.amazon.com/workmail/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">WorkMail</a></td><td>企業向けメールサービス</td><td>Business Applications</td></tr>
+          <tr data-category="Business Applications" data-url="https://docs.aws.amazon.com/chime/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Chime</a></td><td>会議・チャットサービス</td><td>Business Applications</td></tr>
+
+          <!-- Game Tech / Robotics / Satellite / Quantum / Blockchain -->
+          <tr data-category="Game Tech" data-url="https://docs.aws.amazon.com/gamelift/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">GameLift</a></td><td>ゲームサーバ管理</td><td>Game Tech</td></tr>
+          <tr data-category="Robotics" data-url="https://docs.aws.amazon.com/robomaker/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">RoboMaker</a></td><td>ロボット開発環境</td><td>Robotics</td></tr>
+          <tr data-category="Satellite" data-url="https://docs.aws.amazon.com/ground-station/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Ground Station</a></td><td>衛星データ受信サービス</td><td>Satellite</td></tr>
+          <tr data-category="Quantum" data-url="https://docs.aws.amazon.com/braket/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Braket</a></td><td>量子コンピューティング開発</td><td>Quantum</td></tr>
+          <tr data-category="Blockchain" data-url="https://docs.aws.amazon.com/managedblockchain/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Managed Blockchain</a></td><td>ブロックチェーンネットワーク管理</td><td>Blockchain</td></tr>
+
+          <!-- Email, Notifications, Others -->
+          <tr data-category="Integration" data-url="https://docs.aws.amazon.com/ses/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">SES</a></td><td>メール送信サービス</td><td>Integration</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/singlesignon/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">AWS SSO / IAM Identity Center</a></td><td>シングルサインオン管理</td><td>Security</td></tr>
+          <tr data-category="Cost Management" data-url="https://docs.aws.amazon.com/cost-management/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Cost Explorer</a></td><td>コスト分析ツール</td><td>Cost Management</td></tr>
+          <tr data-category="Cost Management" data-url="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Budgets</a></td><td>予算設定とアラート</td><td>Cost Management</td></tr>
+
+          <!-- Containers / Registry -->
+          <tr data-category="Containers" data-url="https://docs.aws.amazon.com/ecr/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">ECR</a></td><td>コンテナイメージレジストリ</td><td>Containers</td></tr>
+
+          <!-- Misc / Management -->
+          <tr data-category="Management & Governance" data-url="https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store.html"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Systems Manager Parameter Store</a></td><td>設定値の安全な保管</td><td>Management & Governance</td></tr>
+          <tr data-category="Management & Governance" data-url="https://docs.aws.amazon.com/license-manager/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">License Manager</a></td><td>ライセンス管理</td><td>Management & Governance</td></tr>
+          <tr data-category="Analytics" data-url="https://docs.aws.amazon.com/databrew/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">DataBrew</a></td><td>ノーコードデータ整形</td><td>Analytics</td></tr>
+          <tr data-category="Migration & Transfer" data-url="https://docs.aws.amazon.com/snowmobile/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Snowmobile</a></td><td>超大容量物理輸送</td><td>Migration & Transfer</td></tr>
+
+          <!-- Additional services -->
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/inspector/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Inspector Classic/Inspector2</a></td><td>脆弱性評価</td><td>Security</td></tr>
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/serverless-application-model/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">SAM</a></td><td>Serverless Application Model（サーバレス開発）</td><td>Developer Tools</td></tr>
+          <tr data-category="Analytics" data-url="https://docs.aws.amazon.com/lake-formation/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Lake Formation</a></td><td>データレイク管理</td><td>Analytics</td></tr>
+          <tr data-category="Database" data-url="https://docs.aws.amazon.com/keyspaces/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Amazon Keyspaces</a></td><td>Cassandra互換のマネージドDB</td><td>Database</td></tr>
+
+          <!-- Edge and other services -->
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/outposts/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Outposts</a></td><td>オンプレミスでAWSサービスを提供</td><td>Compute</td></tr>
+          <tr data-category="Compute" data-url="https://docs.aws.amazon.com/wavelength/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Wavelength</a></td><td>5Gエッジ向け低遅延実行環境</td><td>Edge</td></tr>
+          <tr data-category="Networking" data-url="https://docs.aws.amazon.com/vpc/latest/userguide/vpn-connections.html"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">VPN</a></td><td>仮想プライベートネット接続（Site-to-Site）</td><td>Networking</td></tr>
+          <tr data-category="Storage" data-url="https://docs.aws.amazon.com/aws-backup/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Backup</a></td><td>マネージドバックアップサービス</td><td>Storage</td></tr>
+          <tr data-category="Analytics" data-url="https://docs.aws.amazon.com/datapipeline/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Data Pipeline</a></td><td>データパイプライン（バッチETL）</td><td>Analytics</td></tr>
+          <tr data-category="Security" data-url="https://docs.aws.amazon.com/artifact/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Artifact</a></td><td>コンプライアンスレポート配布</td><td>Security</td></tr>
+          <tr data-category="Developer Tools" data-url="https://docs.aws.amazon.com/proton/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Proton</a></td><td>インフラテンプレートの自動プロビジョニング</td><td>Developer Tools</td></tr>
+          <tr data-category="Containers" data-url="https://docs.aws.amazon.com/app-mesh/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">App Mesh</a></td><td>サービスメッシュ管理</td><td>Containers</td></tr>
+          <tr data-category="Management & Governance" data-url="https://docs.aws.amazon.com/awssupport/latest/userguide/trusted-advisor.html"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Trusted Advisor</a></td><td>最適化/コスト/セキュリティのベストプラクティス提案</td><td>Management & Governance</td></tr>
+          <tr data-category="Monitoring & Logging" data-url="https://docs.aws.amazon.com/health/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Health Dashboard</a></td><td>AWSサービスの稼働状況</td><td>Monitoring & Logging</td></tr>
+          <tr data-category="Cost Management" data-url="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Reserved Instances</a></td><td>割引価格でリソース確保</td><td>Cost Management</td></tr>
+          <tr data-category="Front-end Web & Mobile" data-url="https://docs.aws.amazon.com/device-farm/"><td><input type="checkbox" class="learned"></td><td><a class="service-link" href="#" target="_blank">Device Farm</a></td><td>モバイルアプリの実機テスト</td><td>Front-end Web & Mobile</td></tr>
+        </tbody>
+      </table>
+    </main>
+
+    <section id="reviewScreen" aria-hidden="true">
+      <h3 style="margin-top:0">暗記済み単語一覧</h3>
+      <div style="margin-bottom:10px;">
+        <button id="backBtn" class="btn btn-secondary">単語帳に戻る</button>
+        <button id="restoreAllBtn" class="btn btn-primary">すべて再表示</button>
+      </div>
+      <table id="reviewTable">
+        <thead><tr><th>サービス</th><th>解説</th><th>カテゴリ</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Elements
+  const wordTable = document.getElementById('wordTable').querySelector('tbody');
+  const searchInput = document.getElementById('searchInput');
+  const categoryFilter = document.getElementById('categoryFilter');
+  const editBtn = document.getElementById('editBtn');
+  const reviewScreen = document.getElementById('reviewScreen');
+  const mainScreen = document.getElementById('mainScreen');
+  const reviewTableBody = document.querySelector('#reviewTable tbody');
+  const backBtn = document.getElementById('backBtn');
+  const restoreAllBtn = document.getElementById('restoreAllBtn');
+
+  // Track hidden (暗記済み) rows
+  const hiddenRows = new Set();
+
+  // Initialize links
+  function initializeLinks(){
+    const rows = wordTable.querySelectorAll('tr');
+    rows.forEach(row => {
+      const url = row.getAttribute('data-url');
+      const link = row.querySelector('.service-link');
+      if(link && url){
+        link.href = url;
+      }
+    });
+  }
+
+  // Delegate checkbox changes (works even if rows large)
+  wordTable.addEventListener('change', (e) => {
+    if(e.target && e.target.classList.contains('learned')){
+      const cb = e.target;
+      const row = cb.closest('tr');
+      if(cb.checked){
+        // hide immediately and track
+        row.classList.add('checked-row');
+        row.classList.add('row-hidden');
+        hiddenRows.add(row);
+      } else {
+        row.classList.remove('checked-row');
+        row.classList.remove('row-hidden');
+        hiddenRows.delete(row);
+      }
+    }
+  });
+
+  // Search
+  function applySearchAndFilter(){
+    const q = (searchInput.value || '').trim().toLowerCase();
+    const cat = (categoryFilter.value || '').trim();
+    Array.from(wordTable.querySelectorAll('tr')).forEach(row=>{
+      // always hide if checked (暗記済み)
+      const cb = row.querySelector('.learned');
+      if(!cb) return;
+      if(cb.checked){
+        row.classList.add('row-hidden');
+        return;
+      }
+      // category filter
+      const rowCat = row.getAttribute('data-category') || '';
+      if(cat && rowCat !== cat){
+        row.style.display = 'none';
+        return;
+      }
+      // search filter
+      const name = (row.cells[1].textContent || '').toLowerCase();
+      const desc = (row.cells[2].textContent || '').toLowerCase();
+      if(q === '' || name.includes(q) || desc.includes(q)){
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  searchInput.addEventListener('input', applySearchAndFilter);
+  categoryFilter.addEventListener('change', applySearchAndFilter);
+
+  // Open review screen with hidden rows (暗記済み編集)
+  editBtn.addEventListener('click', () => {
+    // populate review table
+    reviewTableBody.innerHTML = '';
+    if(hiddenRows.size === 0){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td colspan="4" style="color:var(--muted)">暗記済みの単語はありません</td>`;
+      reviewTableBody.appendChild(tr);
+    } else {
+      hiddenRows.forEach(row => {
+        const service = row.cells[1].textContent;
+        const desc = row.cells[2].textContent;
+        const cat = row.cells[3].textContent;
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `<td style="font-weight:600">${service}</td><td>${desc}</td><td class="small-muted">${cat}</td>
+          <td><button class="restore-btn">再表示</button></td>`;
+        reviewTableBody.appendChild(newRow);
+
+        // restore handler
+        newRow.querySelector('.restore-btn').addEventListener('click', () => {
+          // unhide original row
+          row.classList.remove('checked-row');
+          row.classList.remove('row-hidden');
+          const cb = row.querySelector('.learned');
+          if(cb){ cb.checked = false; }
+          hiddenRows.delete(row);
+          newRow.remove();
+        });
+      });
+    }
+
+    // show review screen, hide main
+    mainScreen.style.display = 'none';
+    reviewScreen.style.display = 'block';
+    reviewScreen.setAttribute('aria-hidden','false');
+  });
+
+  // Back
+  backBtn.addEventListener('click', () => {
+    reviewScreen.style.display = 'none';
+    mainScreen.style.display = '';
+    reviewScreen.setAttribute('aria-hidden','true');
+  });
+
+  // Restore all in review
+  restoreAllBtn.addEventListener('click', () => {
+    // iterate copy because we'll modify set
+    Array.from(hiddenRows).forEach(row=>{
+      const cb = row.querySelector('.learned');
+      if(cb){ cb.checked = false; }
+      row.classList.remove('checked-row');
+      row.classList.remove('row-hidden');
+      hiddenRows.delete(row);
+    });
+    reviewTableBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted)">暗記済みの単語はありません</td></tr>`;
+  });
+
+  // Initialization: ensure checkboxes hide rows that are checked in HTML (if any)
+  (function init(){
+    initializeLinks();
+    Array.from(wordTable.querySelectorAll('tr')).forEach(row=>{
+      const cb = row.querySelector('.learned');
+      if(cb && cb.checked){
+        row.classList.add('row-hidden');
+        hiddenRows.add(row);
+      }
+    });
+  })();
+})();
+</script>
+</body>
+</html>
